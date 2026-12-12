@@ -69,16 +69,17 @@ Why three stages and not one prompt:
 | --- | --- |
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, plain CSS, mobile first |
 | Backend | Next.js Route Handlers: `/api/explain`, `/api/ask` |
-| AI | Google Gemini (vision + text), with Groq as automatic fallback; model names set by environment variables |
+| AI | Google Gemini reads photos, Groq writes text; each is the automatic backup of the other. Model names set by environment variables |
 | Fraud rules | `lib/risk.ts` – pure TypeScript, no network |
 | Voice | Browser Web Speech API |
 | Reminder | `.ics` calendar file made in the browser |
-| Tests | Vitest – 25 tests for the rule engine, output cleaners, limits and reminder |
+| Tests | Vitest – 32 tests for the rule engine, output cleaners, limits, fallback plan and reminder |
 | Hosting | Vercel |
 
 ## Privacy and safety
 
 - The photo is shrunk in the browser (max 1600 px) and sent once. The server keeps it only in memory for that request. No database, no file storage, no content in logs.
+- Only the four built-in sample papers have their results kept in server memory, so many visitors can try them without using up the free AI quota. The server loads those sample images itself; a visitor's own paper is never kept.
 - API keys live only in server environment variables.
 - A per-visitor request limit protects the free AI quota (`lib/guard.ts`).
 - Only JPEG, PNG and WebP images up to 4 MB are accepted.
@@ -116,7 +117,7 @@ npm run build
 app/page.tsx              the whole screen
 app/api/explain/route.ts  read → check → explain
 app/api/ask/route.ts      follow-up questions
-lib/ai.ts                 model client (Gemini, Groq fallback)
+lib/ai.ts                 model client (Gemini and Groq, with fallback chains)
 lib/pipeline.ts           prompts, output cleaners, pipeline
 lib/risk.ts               fraud rule engine
 lib/guard.ts              request limit, image checks
