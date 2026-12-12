@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cleanExplanation, cleanFacts, isoDate } from "./pipeline";
 import { buildReminderIcs, buildShareText } from "./reminder";
 import { allowRequest, parseImageDataUrl } from "./guard";
-import { parseJsonObject } from "./ai";
+import { parseJsonObject, stripThinking } from "./ai";
 
 describe("buildReminderIcs", () => {
   it("makes an all-day entry on the last date with two alerts", () => {
@@ -58,6 +58,14 @@ describe("parseJsonObject", () => {
   it("rejects answers with no object", () => {
     expect(() => parseJsonObject("sorry")).toThrow();
     expect(() => parseJsonObject("[1,2]")).toThrow();
+  });
+});
+
+describe("stripThinking", () => {
+  it("removes reasoning blocks, closed or cut off", () => {
+    expect(stripThinking('<think>plan {x}</think>\n{"a":1}')).toBe('{"a":1}');
+    expect(stripThinking('half a thought</think> Answer')).toBe("Answer");
+    expect(stripThinking("Plain answer")).toBe("Plain answer");
   });
 });
 

@@ -62,7 +62,7 @@ async function callGemini(call: ModelCall): Promise<string> {
 }
 
 async function callGroq(call: ModelCall): Promise<string> {
-  const model = process.env.GROQ_MODEL || "meta-llama/llama-4-scout-17b-16e-instruct";
+  const model = process.env.GROQ_MODEL || "qwen/qwen3.8-27b";
   const content: unknown[] = [{ type: "text", text: call.user }];
   if (call.image) {
     content.push({
@@ -89,7 +89,7 @@ async function callGroq(call: ModelCall): Promise<string> {
   const data = await res.json();
   const text = data?.choices?.[0]?.message?.content;
   if (typeof text !== "string" || !text) throw new ModelError("Groq gave an empty answer", 502);
-  return text;
+  return stripThinking(text);
 }
 
 /** Calls the first provider that has a key; falls back to the second one on failure. */
@@ -107,6 +107,11 @@ export async function callModel(call: ModelCall): Promise<string> {
     }
   }
   throw lastError instanceof Error ? lastError : new ModelError("The AI service failed", 502);
+}
+
+/** Some models print their private reasoning first; the reader must never see it. */
+export function stripThinking(raw: string): string {
+  return raw.replace(/<think>[\s\S]*?<\/think>/gi, "").replace(/^[\s\S]*<\/think>/i, "").trim();
 }
 
 /** Models sometimes wrap JSON in a code fence or add a line before it. */
