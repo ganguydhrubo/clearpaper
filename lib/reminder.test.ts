@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { cleanExplanation, cleanFacts, finalRisk, isoDate } from "./pipeline";
 import { buildReminderIcs, buildShareText } from "./reminder";
 import { allowRequest, parseImageDataUrl } from "./guard";
-import { parseJsonObject, stripThinking } from "./ai";
+import { parseJsonObject, planAttempts, stripThinking } from "./ai";
 
 describe("buildReminderIcs", () => {
   it("makes an all-day entry on the last date with two alerts", () => {
@@ -120,5 +120,21 @@ describe("finalRisk", () => {
   });
   it("lets the AI raise the level when the rules found something", () => {
     expect(finalRisk([sign(2)], "danger")).toBe("danger");
+  });
+});
+
+describe("planAttempts", () => {
+  const both = { GEMINI_API_KEY: "g", GROQ_API_KEY: "q" };
+  it("reads photos with Gemini first and writes text with Groq first", () => {
+    expect(planAttempts(true, both).map((a) => a.provider)).toEqual(["gemini", "groq"]);
+    expect(planAttempts(false, both).map((a) => a.provider)).toEqual(["groq", "gemini", "groq"]);
+  });
+  it("skips a provider that has no key", () => {
+    expect(planAttempts(true, { GROQ_API_KEY: "q" }).map((a) => a.provider)).toEqual(["groq"]);
+    expect(planAttempts(false, {})).toEqual([]);
+  });
+  it("keeps the whole chain inside the 60 second request limit", () => {
+    const total = (image: boolean) => planAttempts(image, both).reduce((sum, a) => sum + a.timeoutMs, 0);
+    expect(total(true) + total(false)).toBeLessThan(60_000);
   });
 });

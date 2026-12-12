@@ -24,8 +24,6 @@ export class ModelError extends Error {
   }
 }
 
-const TIMEOUT_MS = 22_000;
-
 /** The provider's own error text (rate limit, bad model name). It never contains the paper. */
 async function providerError(name: string, res: Response): Promise<ModelError> {
   const body = (await res.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 300);
@@ -36,8 +34,13 @@ export function hasModelKey(): boolean {
   return Boolean(process.env.GEMINI_API_KEY || process.env.GROQ_API_KEY);
 }
 
-async function callGemini(call: ModelCall): Promise<string> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
+interface Attempt {
+  provider: "gemini" | "groq";
+  model: string;
+  timeoutMs: number;
+}
+
+async function callGemini(call: ModelCall, model: string, timeoutMs: number): Promise<string> {
   const parts: unknown[] = [];
   if (call.image) parts.push({ inline_data: { mime_type: call.image.mimeType, data: call.image.base64 } });
   parts.push({ text: call.user });
@@ -55,23 +58,20 @@ async function callGemini(call: ModelCall): Promise<string> {
           ...(call.json ? { responseMimeType: "application/json" } : {}),
         },
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     },
   );
   if (!res.ok) throw await providerError("Gemini", res);
   const data = await res.json();
   const text = (data?.candidates?.[0]?.content?.parts ?? [])
+    .filter((p: { thought?: boolean }) => !p.thought)
     .map((p: { text?: string }) => p.text ?? "")
     .join("");
   if (!text) throw new ModelError("Gemini gave an empty answer", 502);
   return text;
 }
 
-async function callGroq(call: ModelCall): Promise<string> {
-  // The vision model reads photos; a separate text model writes, so the two share the rate limit.
-  const model = call.image
-    ? process.env.GROQ_MODEL || "qwen/qwen3.8-27b"
-    : process.env.GROQ_TEXT_MODEL || "openai/gpt-oss-120b";
+async function callGroq(call: ModelCall, model: string, timeoutMs: number): Promise<string> {
   const content: unknown[] = [{ type: "text", text: call.user }];
   if (call.image) {
     content.push({
@@ -92,7 +92,7 @@ async function callGroq(call: ModelCall): Promise<string> {
         { role: "user", content: call.image ? content : call.user },
       ],
     }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw await providerError("Groq", res);
   const data = await res.json();
@@ -101,23 +101,48 @@ async function callGroq(call: ModelCall): Promise<string> {
   return stripThinking(text);
 }
 
-/** Calls the first provider that has a key; falls back to the second one on failure. */
+/**
+ * Free AI tiers are small and sometimes busy, so every call has a chain of
+ * attempts across two providers. The whole chain fits inside one request.
+ *  - Photos: Gemini reads Indian scripts well and has the larger free quota.
+ *  - Text:   Groq answers in about a second; Gemini is the backup.
+ */
+export function planAttempts(hasImage: boolean, env: Record<string, string | undefined> = process.env): Attempt[] {
+  const geminiFast = env.GEMINI_MODEL || "gemini-flash-lite-latest";
+  const groqVision = env.GROQ_MODEL || "qwen/qwen3.8-27b";
+  const groqText = env.GROQ_TEXT_MODEL || "openai/gpt-oss-120b";
+  const plan: Attempt[] = hasImage
+    ? [
+        { provider: "gemini", model: geminiFast, timeoutMs: 16_000 },
+        { provider: "groq", model: groqVision, timeoutMs: 12_000 },
+      ]
+    : [
+        { provider: "groq", model: groqText, timeoutMs: 9_000 },
+        { provider: "gemini", model: geminiFast, timeoutMs: 10_000 },
+        { provider: "groq", model: groqVision, timeoutMs: 9_000 },
+      ];
+  return plan.filter((a) => (a.provider === "gemini" ? env.GEMINI_API_KEY : env.GROQ_API_KEY));
+}
+
+/** Tries each attempt in order and returns the first good answer. */
 export async function callModel(call: ModelCall): Promise<string> {
-  const providers: Array<(c: ModelCall) => Promise<string>> = [];
-  // Groq answers fastest, so it goes first; Gemini is the backup. AI_FIRST=gemini swaps them.
-  if (process.env.GROQ_API_KEY) providers.push(callGroq);
-  if (process.env.GEMINI_API_KEY) providers.push(callGemini);
-  if (process.env.AI_FIRST === "gemini") providers.reverse();
-  if (providers.length === 0) throw new ModelError("No AI key is set on the server", 503);
+  const attempts = planAttempts(Boolean(call.image));
+  if (attempts.length === 0) throw new ModelError("No AI key is set on the server", 503);
   let lastError: unknown;
-  for (const provider of providers) {
+  for (const attempt of attempts) {
     const started = Date.now();
     try {
-      return await provider(call);
+      return attempt.provider === "gemini"
+        ? await callGemini(call, attempt.model, attempt.timeoutMs)
+        : await callGroq(call, attempt.model, attempt.timeoutMs);
     } catch (error) {
       lastError = error;
       // Log only the provider, the reason and the time. Never the paper's content.
-      console.error(`[ai] ${provider === callGroq ? "groq" : "gemini"} failed after ${Date.now() - started} ms: ${error instanceof Error ? error.message : "unknown"}`);
+      console.error(
+        `[ai] ${attempt.provider}/${attempt.model} failed after ${Date.now() - started} ms: ${
+          error instanceof Error ? error.message : "unknown"
+        }`,
+      );
     }
   }
   throw lastError instanceof Error ? lastError : new ModelError("The AI service failed", 502);

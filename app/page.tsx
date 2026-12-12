@@ -6,10 +6,10 @@ import { buildReminderIcs, buildShareText } from "@/lib/reminder";
 import type { ExplainResult, RiskLevel } from "@/lib/types";
 
 const SAMPLES = [
-  { id: "bill", file: "/samples/bill.svg", title: "Electricity bill", note: "Genuine style" },
-  { id: "tax", file: "/samples/tax.svg", title: "Income tax notice", note: "Genuine style" },
-  { id: "kyc", file: "/samples/kyc.svg", title: "Bank KYC message", note: "Fraud style" },
-  { id: "job", file: "/samples/job.svg", title: "Job offer letter", note: "Fraud style" },
+  { id: "bill", file: "/samples/bill.jpg", title: "Electricity bill", note: "Genuine style" },
+  { id: "tax", file: "/samples/tax.jpg", title: "Income tax notice", note: "Genuine style" },
+  { id: "kyc", file: "/samples/kyc.jpg", title: "Bank KYC message", note: "Fraud style" },
+  { id: "job", file: "/samples/job.jpg", title: "Job offer letter", note: "Fraud style" },
 ];
 
 const STEPS = ["Reading the paper", "Checking for fraud signs", "Writing it in simple words"];
@@ -74,6 +74,7 @@ export default function Home() {
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
   const [chat, setChat] = useState<{ q: string; a: string }[]>([]);
+  const [sampleId, setSampleId] = useState("");
   const cameraInput = useRef<HTMLInputElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const resultRef = useRef<HTMLElement>(null);
@@ -95,13 +96,14 @@ export default function Home() {
   async function run(body: Record<string, unknown>, langCode: string) {
     stopVoice();
     setBusy(true);
-    setStep(body.facts ? 2 : 0);
+    const sameReading = Boolean(body.facts) || (Boolean(body.sample) && result !== null);
+    setStep(sameReading ? 2 : 0);
     setError("");
     setVoiceNote("");
     try {
       const data = await postJson<ExplainResult>("/api/explain", { ...body, lang: langCode });
       setResult(data);
-      if (!body.facts) setChat([]);
+      if (!sameReading) setChat([]);
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Please try again.");
@@ -110,8 +112,16 @@ export default function Home() {
     }
   }
 
+  function handleSample(id: string, file: string) {
+    setResult(null);
+    setSampleId(id);
+    setPreview(file);
+    void run({ sample: id }, lang);
+  }
+
   async function handleImage(source: Blob | string) {
     setResult(null);
+    setSampleId("");
     setError("");
     try {
       const dataUrl = await toJpegDataUrl(source);
@@ -140,6 +150,7 @@ export default function Home() {
       return;
     }
     setResult(null);
+    setSampleId("");
     setPreview("");
     setPasteOpen(false);
     void run({ text: textValue }, lang);
@@ -147,7 +158,7 @@ export default function Home() {
 
   function changeLanguage(code: string) {
     setLang(code);
-    if (result && !busy && code !== result.lang) void run({ facts: result.facts }, code);
+    if (result && !busy && code !== result.lang) void run(sampleId ? { sample: sampleId } : { facts: result.facts }, code);
   }
 
   function speak() {
@@ -209,6 +220,7 @@ export default function Home() {
   function reset() {
     stopVoice();
     setResult(null);
+    setSampleId("");
     setPreview("");
     setError("");
     setChat([]);
@@ -291,7 +303,7 @@ export default function Home() {
           <p className="hint">No paper with you? Try one of these sample papers. They are made up for this demo; the people and companies are not real.</p>
           <div className="samples">
             {SAMPLES.map((s) => (
-              <button key={s.id} type="button" className="sample" disabled={busy} onClick={() => void handleImage(s.file)}>
+              <button key={s.id} type="button" className="sample" disabled={busy} onClick={() => handleSample(s.id, s.file)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.file} alt="" loading="lazy" />
                 <span className="sampleTitle">{s.title}</span>
