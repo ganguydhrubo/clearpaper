@@ -2,7 +2,7 @@
 <rect width="900" height="1150" fill="#ffffff"/>
 <rect x="0" y="0" width="900" height="120" fill="#0b4a8f"/>
 <text x="40" y="58" font-size="34" font-weight="700" fill="#fff">PURBA VIDYUT VITARAN LIMITED</text>
-<text x="40" y="94" font-size="19" fill="#dbe9f8">Electricity Bill cum Notice  |  Low Tension Domestic  |  SAMPLE PAPER</text>
+<text x="40" y="94" font-size="19" fill="#dbe9f8">Electricity Bill cum Notice  |  Low Tension Domestic</text>
 <g font-size="21" fill="#111">
 <text x="40" y="170">Consumer Name : SUMITRA DAS</text>
 <text x="40" y="204">Consumer No : 3100 4587 2219</text>
@@ -34,6 +34,6 @@
 <text x="40" y="965">2. At any Purba Vidyut cash collection counter, 10 am to 4 pm on working days.</text>
 <text x="40" y="993">3. Through any BBPS enabled app under Electricity &gt; Purba Vidyut.</text>
 <text x="40" y="1050">Toll free helpline : 1912      Complaint about wrong bill : within 7 days of bill date.</text>
-<text x="40" y="1110" font-size="16" fill="#666">This is a computer generated bill. Sample paper made for a demo; the company and person are not real.</text>
+<text x="40" y="1110" font-size="16" fill="#666">This is a computer generated bill.</text>
 </g>
 </svg>

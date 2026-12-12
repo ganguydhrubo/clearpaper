@@ -2,7 +2,6 @@
 <rect width="900" height="1150" fill="#fffdf7"/>
 <text x="450" y="70" font-size="30" font-weight="700" text-anchor="middle" fill="#111">INCOME TAX DEPARTMENT</text>
 <text x="450" y="104" font-size="20" text-anchor="middle" fill="#111">Centralized Processing Centre, Bengaluru - 560500</text>
-<text x="450" y="132" font-size="17" text-anchor="middle" fill="#8a1c1c">SAMPLE PAPER FOR DEMO - NOT A REAL NOTICE</text>
 <rect x="40" y="150" width="820" height="2" fill="#111"/>
 <g font-size="20" fill="#111">
 <text x="40" y="195">Name : RAKESH KUMAR SHARMA</text>
@@ -32,6 +31,5 @@
 <text x="40" y="985">Payment and response are accepted only on https://www.incometax.gov.in</text>
 <text x="40" y="1013">Helpdesk : 1800 103 0025 (8 am to 8 pm, Monday to Friday)</text>
 <text x="40" y="1075" font-size="16.5">The Department never asks for PIN, OTP, password or card details by email, SMS or phone call.</text>
-<text x="40" y="1110" font-size="15" fill="#666">Sample paper made for a demo; the person and numbers are not real.</text>
 </g>
 </svg>

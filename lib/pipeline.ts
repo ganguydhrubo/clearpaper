@@ -140,7 +140,7 @@ Reply with one JSON object and nothing else, with exactly these keys:
  "risk_reasons": 1 to 4 short reasons for the risk level. Explain each WARNING SIGN in simple words. If there are no warning signs and it looks normal, give one reason why it looks normal,
  "safe_next_step": one sentence: the safest single thing to do next
 }
-Never set "risk_level" lower than what the WARNING SIGNS suggest. You cannot be sure a paper is genuine from a photo, so never promise that it is genuine; say it "looks normal" and tell the reader how to confirm.`;
+Never set "risk_level" lower than what the WARNING SIGNS suggest. If there are no WARNING SIGNS and the paper has the normal parts of its kind (sender, reference number, amount, date, official way to pay or reply), use "safe"; do not call a paper risky only because it asks for a payment or has a last date. You cannot be sure a paper is genuine from a photo, so never promise that it is genuine; say it "looks normal" and tell the reader how to confirm.`;
 }
 
 export async function explainFacts(facts: Facts, signals: Signal[], language: Language): Promise<Explanation> {
@@ -153,6 +153,18 @@ export async function explainFacts(facts: Facts, signals: Signal[], language: La
 
 /* ---------- the full pipeline ---------- */
 
+/**
+ * The rules decide; the AI can only add caution.
+ * - The level is never lower than what the rules found.
+ * - With no rule evidence at all, the AI alone can say "check before you act" but cannot
+ *   call a paper a fraud. This keeps the answer the same every time for the same paper.
+ */
+export function finalRisk(signals: Signal[], aiLevel: RiskLevel): RiskLevel {
+  const fromRules = levelFromSignals(signals);
+  const aiCapped: RiskLevel = aiLevel === "danger" && signals.length === 0 ? "careful" : aiLevel;
+  return higherRisk(fromRules, aiCapped);
+}
+
 export async function runPipeline(
   input: { image?: ModelImage; pastedText?: string; facts?: Facts },
   language: Language,
@@ -161,11 +173,12 @@ export async function runPipeline(
   const facts = input.facts ?? (await readDocument(input));
   const signals = facts.isDocument ? findSignals(facts.transcript, facts.contactPoints) : [];
   const explanation = await explainFacts(facts, signals, language);
-  const risk = higherRisk(levelFromSignals(signals), explanation.riskLevel);
-  // A reminder for a fraud deadline would only help the fraudster.
+  const risk = finalRisk(signals, explanation.riskLevel);
+  // A reminder or a "pay this amount" tile for a fraud would only help the fraudster.
   if (risk === "danger") {
     explanation.deadlineIso = "";
     explanation.deadlineLabel = "";
+    explanation.amount = "";
   }
   return { facts, signals, explanation, risk, lang: language.code, tookMs: Date.now() - started };
 }

@@ -288,7 +288,7 @@ export default function Home() {
             </div>
           )}
 
-          <p className="hint">No paper with you? Try one of these sample papers.</p>
+          <p className="hint">No paper with you? Try one of these sample papers. They are made up for this demo; the people and companies are not real.</p>
           <div className="samples">
             {SAMPLES.map((s) => (
               <button key={s.id} type="button" className="sample" disabled={busy} onClick={() => void handleImage(s.file)}>

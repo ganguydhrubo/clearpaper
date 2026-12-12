@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanExplanation, cleanFacts, isoDate } from "./pipeline";
+import { cleanExplanation, cleanFacts, finalRisk, isoDate } from "./pipeline";
 import { buildReminderIcs, buildShareText } from "./reminder";
 import { allowRequest, parseImageDataUrl } from "./guard";
 import { parseJsonObject, stripThinking } from "./ai";
@@ -105,5 +105,20 @@ describe("buildShareText", () => {
     expect(text).toContain("🚨 Bank KYC message");
     expect(text).toContain("1. Do not click the link");
     expect(text).toContain("• The website is not the bank's site");
+  });
+});
+
+describe("finalRisk", () => {
+  const sign = (weight: number) => ({ id: "x", title: "t", evidence: "e", weight });
+  it("never goes below the rules", () => {
+    expect(finalRisk([sign(5)], "safe")).toBe("danger");
+    expect(finalRisk([sign(2)], "safe")).toBe("careful");
+  });
+  it("does not let the AI alone call a paper a fraud", () => {
+    expect(finalRisk([], "danger")).toBe("careful");
+    expect(finalRisk([], "safe")).toBe("safe");
+  });
+  it("lets the AI raise the level when the rules found something", () => {
+    expect(finalRisk([sign(2)], "danger")).toBe("danger");
   });
 });

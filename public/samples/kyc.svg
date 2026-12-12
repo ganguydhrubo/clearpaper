@@ -3,7 +3,7 @@
 <rect width="900" height="110" fill="#0d5c4f"/>
 <circle cx="70" cy="55" r="32" fill="#c9d6d2"/>
 <text x="120" y="50" font-size="28" font-weight="700" fill="#fff">+91 82404 71159</text>
-<text x="120" y="82" font-size="19" fill="#cfe5df">Bharat National Bank KYC Dept  (SAMPLE MESSAGE)</text>
+<text x="120" y="82" font-size="19" fill="#cfe5df">Bharat National Bank KYC Dept</text>
 <rect x="30" y="150" width="760" height="560" rx="18" fill="#ffffff"/>
 <g font-size="25" fill="#111">
 <text x="56" y="200" font-weight="700">BHARAT NATIONAL BANK - URGENT ALERT</text>
@@ -26,5 +26,4 @@
 <text x="56" y="824">account block: BNB-Secure.apk</text>
 <text x="56" y="874">Ignore = account closed + Rs 5,000 fine.</text>
 </g>
-<text x="40" y="970" font-size="16" fill="#666">Sample fraud message made for a demo; the bank, person and number are not real.</text>
 </svg>
