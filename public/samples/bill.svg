@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1150" viewBox="0 0 900 1150" font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="1150" fill="#ffffff"/>
+<rect x="0" y="0" width="900" height="120" fill="#0b4a8f"/>
+<text x="40" y="58" font-size="34" font-weight="700" fill="#fff">PURBA VIDYUT VITARAN LIMITED</text>
+<text x="40" y="94" font-size="19" fill="#dbe9f8">Electricity Bill cum Notice  |  Low Tension Domestic  |  SAMPLE PAPER</text>
+<g font-size="21" fill="#111">
+<text x="40" y="170">Consumer Name : SUMITRA DAS</text>
+<text x="40" y="204">Consumer No : 3100 4587 2219</text>
+<text x="40" y="238">Address : 14/2 Station Road, Barasat, Kolkata 700124</text>
+<text x="520" y="170">Bill No : PV/26/11/448120</text>
+<text x="520" y="204">Bill Date : 28-11-2026</text>
+<text x="520" y="238">Bill Month : November 2026</text>
+</g>
+<rect x="40" y="270" width="820" height="2" fill="#0b4a8f"/>
+<g font-size="21" fill="#111">
+<text x="40" y="315">Previous Reading : 18,442</text><text x="470" y="315">Present Reading : 18,654</text>
+<text x="40" y="350">Units Consumed : 212 kWh</text><text x="470" y="350">Sanctioned Load : 1.5 kW</text>
+<text x="40" y="410">Energy Charges</text><text x="740" y="410">Rs 1,498.20</text>
+<text x="40" y="445">Fixed / Demand Charges</text><text x="740" y="445">Rs 90.00</text>
+<text x="40" y="480">Electricity Duty</text><text x="740" y="480">Rs 149.80</text>
+<text x="40" y="515">Arrears of previous bill</text><text x="740" y="515">Rs 108.00</text>
+</g>
+<rect x="40" y="540" width="820" height="70" fill="#eef4fb" stroke="#0b4a8f"/>
+<text x="60" y="585" font-size="26" font-weight="700" fill="#0b4a8f">NET AMOUNT PAYABLE : Rs 1,846.00</text>
+<text x="40" y="660" font-size="24" font-weight="700" fill="#b3261e">DUE DATE : 24-12-2026</text>
+<text x="40" y="700" font-size="20" fill="#111">Amount payable after due date (with late payment surcharge) : Rs 1,883.00</text>
+<g font-size="19" fill="#222">
+<text x="40" y="760" font-weight="700">NOTICE UNDER SECTION 56 OF THE ELECTRICITY ACT, 2003</text>
+<text x="40" y="792">If the above amount is not paid within 15 days after the due date, the supply</text>
+<text x="40" y="820">is liable to be disconnected without further notice. Reconnection charges of</text>
+<text x="40" y="848">Rs 250 shall apply.</text>
+<text x="40" y="905" font-weight="700">HOW TO PAY</text>
+<text x="40" y="937">1. Online at www.purbavidyut.co.in using your Consumer No.</text>
+<text x="40" y="965">2. At any Purba Vidyut cash collection counter, 10 am to 4 pm on working days.</text>
+<text x="40" y="993">3. Through any BBPS enabled app under Electricity &gt; Purba Vidyut.</text>
+<text x="40" y="1050">Toll free helpline : 1912      Complaint about wrong bill : within 7 days of bill date.</text>
+<text x="40" y="1110" font-size="16" fill="#666">This is a computer generated bill. Sample paper made for a demo; the company and person are not real.</text>
+</g>
+</svg>

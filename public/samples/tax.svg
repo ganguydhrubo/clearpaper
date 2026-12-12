@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1150" viewBox="0 0 900 1150" font-family="Georgia, 'Times New Roman', serif">
+<rect width="900" height="1150" fill="#fffdf7"/>
+<text x="450" y="70" font-size="30" font-weight="700" text-anchor="middle" fill="#111">INCOME TAX DEPARTMENT</text>
+<text x="450" y="104" font-size="20" text-anchor="middle" fill="#111">Centralized Processing Centre, Bengaluru - 560500</text>
+<text x="450" y="132" font-size="17" text-anchor="middle" fill="#8a1c1c">SAMPLE PAPER FOR DEMO - NOT A REAL NOTICE</text>
+<rect x="40" y="150" width="820" height="2" fill="#111"/>
+<g font-size="20" fill="#111">
+<text x="40" y="195">Name : RAKESH KUMAR SHARMA</text>
+<text x="40" y="227">PAN : ABCPS1234K</text>
+<text x="520" y="195">Assessment Year : 2026-27</text>
+<text x="520" y="227">Date of Order : 02-12-2026</text>
+<text x="40" y="259">Document Identification No : CPC/2627/A1/3948571204</text>
+<text x="40" y="320" font-weight="700" font-size="22">INTIMATION UNDER SECTION 143(1) OF THE INCOME TAX ACT, 1961</text>
+<text x="40" y="365">Your return of income for the above assessment year, filed vide acknowledgement</text>
+<text x="40" y="393">number 448120330310726, has been processed at the Centralized Processing Centre.</text>
+<text x="40" y="421">The computation under section 143(1) is given below.</text>
+<text x="40" y="480">Total income as computed under section 143(1)</text><text x="720" y="480">Rs 7,84,300</text>
+<text x="40" y="512">Total tax and interest payable</text><text x="720" y="512">Rs 48,620</text>
+<text x="40" y="544">Tax credits (TDS, advance tax) allowed</text><text x="720" y="544">Rs 44,300</text>
+</g>
+<rect x="40" y="570" width="820" height="64" fill="#f3efe3" stroke="#111"/>
+<text x="60" y="612" font-size="24" font-weight="700" fill="#111">NET AMOUNT PAYABLE (DEMAND) : Rs 4,320</text>
+<g font-size="19.5" fill="#111">
+<text x="40" y="685">The mismatch has arisen because TDS of Rs 4,320 claimed in the return does not</text>
+<text x="40" y="713">appear in Form 26AS for the deductor TAN CALS01234B.</text>
+<text x="40" y="765">You are requested to pay the above demand within 30 days of receipt of this</text>
+<text x="40" y="793">intimation, i.e. on or before 01-01-2027. Interest under section 220(2) at 1% per</text>
+<text x="40" y="821">month shall be charged on any amount remaining unpaid after this period.</text>
+<text x="40" y="873">If you do not agree with the demand, you may file a rectification request under</text>
+<text x="40" y="901">section 154 or submit your response under "Pending Actions &gt; Response to</text>
+<text x="40" y="929">Outstanding Demand" after logging in to the e-filing portal.</text>
+<text x="40" y="985">Payment and response are accepted only on https://www.incometax.gov.in</text>
+<text x="40" y="1013">Helpdesk : 1800 103 0025 (8 am to 8 pm, Monday to Friday)</text>
+<text x="40" y="1075" font-size="16.5">The Department never asks for PIN, OTP, password or card details by email, SMS or phone call.</text>
+<text x="40" y="1110" font-size="15" fill="#666">Sample paper made for a demo; the person and numbers are not real.</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1000" viewBox="0 0 900 1000" font-family="Arial, Helvetica, sans-serif">
+<rect width="900" height="1000" fill="#e9e2d6"/>
+<rect width="900" height="110" fill="#0d5c4f"/>
+<circle cx="70" cy="55" r="32" fill="#c9d6d2"/>
+<text x="120" y="50" font-size="28" font-weight="700" fill="#fff">+91 82404 71159</text>
+<text x="120" y="82" font-size="19" fill="#cfe5df">Bharat National Bank KYC Dept  (SAMPLE MESSAGE)</text>
+<rect x="30" y="150" width="760" height="560" rx="18" fill="#ffffff"/>
+<g font-size="25" fill="#111">
+<text x="56" y="200" font-weight="700">BHARAT NATIONAL BANK - URGENT ALERT</text>
+<text x="56" y="250">Dear Customer,</text>
+<text x="56" y="296">Your BNB savings account will be BLOCKED</text>
+<text x="56" y="330">within 24 hours because your KYC is</text>
+<text x="56" y="364">pending. Your PAN card is not updated.</text>
+<text x="56" y="414">Update your KYC immediately by clicking:</text>
+<text x="56" y="452" fill="#1558b0">http://bnb-kyc-update.xyz/verify</text>
+<text x="56" y="502">After login, share the OTP with our</text>
+<text x="56" y="536">officer to complete verification.</text>
+<text x="56" y="586">Or call customer care officer</text>
+<text x="56" y="620">Mr. Verma on 82404 71159 (WhatsApp).</text>
+<text x="56" y="670">Email: bnb.kycdept@gmail.com</text>
+</g>
+<text x="700" y="696" font-size="17" fill="#777">10:42 pm</text>
+<rect x="30" y="740" width="560" height="170" rx="18" fill="#ffffff"/>
+<g font-size="25" fill="#111">
+<text x="56" y="790">Download our secure app to avoid</text>
+<text x="56" y="824">account block: BNB-Secure.apk</text>
+<text x="56" y="874">Ignore = account closed + Rs 5,000 fine.</text>
+</g>
+<text x="40" y="970" font-size="16" fill="#666">Sample fraud message made for a demo; the bank, person and number are not real.</text>
+</svg>
